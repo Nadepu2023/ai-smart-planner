@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your AI Schedule</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Your Plan</h1>
+        <p class="subtitle">here's what your week could look like</p>
+
+        <div class="results-card">
+            <pre>{{ schedule }}</pre>
+        </div>
+
+        <div class="button-row">
+            <a href="/">
+                <button>Back to Planner</button>
+            </a>
+            <form action="/export-ics" method="POST" style="display:inline;">
+                <input type="hidden" name="events_json" value="{{ events_json }}">
+                <button type="submit">Export to Calendar</button>
+            </form>
+            <form action="/export-pdf" method="POST" style="display:inline;">
+                <input type="hidden" name="schedule" value="{{ schedule }}">
+                <button type="submit" style="background-color:#ddd0f5; color:#6b4d8a;">Download PDF</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const scheduleText = document.querySelector("pre").textContent;
+        localStorage.setItem("lastSchedule", scheduleText);
+    </script>
+</body>
+</html>

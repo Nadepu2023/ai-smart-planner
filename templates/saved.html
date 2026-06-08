@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Last Schedule</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Your Last Schedule</h1>
+        <p class="subtitle">Saved from your previous session.</p>
+
+        <div class="results-card">
+            <pre id="schedule-text">Loading...</pre>
+        </div>
+
+        <div class="button-row">
+            <a href="/"><button>Back to Planner</button></a>
+        </div>
+    </div>
+    <script>
+        const schedule = localStorage.getItem("lastSchedule");
+        document.getElementById("schedule-text").textContent = schedule || "No saved schedule found.";
+    </script>
+</body>
+</html>

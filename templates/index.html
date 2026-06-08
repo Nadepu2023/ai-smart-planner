@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>AI Smart Planner</h1>
+
+        <div id="last-schedule-banner" style="display:none; text-align:center; margin-bottom:20px;">
+            <a href="/saved"><button type="button" style="background-color:#ddd0f5; color:#6b4d8a;">View Last Schedule</button></a>
+        </div>
+
+        <form action="/generate" method="POST">
+
+            <div id="task-container">
+
+                <div class="task-card">
+                    <input type="text" name="task" placeholder="Task Name" required>
+
+                    <div class="due-row">
+                        <input type="date" name="due_date" required>
+                        <input type="time" name="due_time" value="23:59" required>
+                    </div>
+
+                    <input type="number" name="time" placeholder="Estimated Hours" required>
+
+                    <select name="difficulty">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="availability-card">
+                <h3>Your Availability</h3>
+
+                <p class="availability-label">Days you can work:</p>
+                <div class="day-checkboxes">
+                    <label><input type="checkbox" name="available_days" value="Monday" checked> Mon</label>
+                    <label><input type="checkbox" name="available_days" value="Tuesday" checked> Tue</label>
+                    <label><input type="checkbox" name="available_days" value="Wednesday" checked> Wed</label>
+                    <label><input type="checkbox" name="available_days" value="Thursday" checked> Thu</label>
+                    <label><input type="checkbox" name="available_days" value="Friday" checked> Fri</label>
+                    <label><input type="checkbox" name="available_days" value="Saturday" checked> Sat</label>
+                    <label><input type="checkbox" name="available_days" value="Sunday" checked> Sun</label>
+                </div>
+
+                <p class="availability-label">Available hours:</p>
+                <div class="time-row">
+                    <input type="time" name="available_from" value="09:00">
+                    <span>to</span>
+                    <input type="time" name="available_to" value="22:00">
+                </div>
+
+                <input type="text" name="availability_notes" placeholder="Anything else? e.g. I have work 9-5 on weekdays">
+            </div>
+
+            <button type="button" onclick="addTask()">
+                + Add Another Task
+            </button>
+
+            <button type="submit">
+                Plan My Week
+            </button>
+
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        if (localStorage.getItem("lastSchedule")) {
+            document.getElementById("last-schedule-banner").style.display = "block";
+        }
+    </script>
+</body>
+</html>

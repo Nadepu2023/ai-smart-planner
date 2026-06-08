@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
+
+body {
+    background-color: #faf7ff;
+    color: #3d2d52;
+    font-family: 'Nunito', sans-serif;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 680px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    color: #7c5cbf;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b39ddb;
+    margin-bottom: 28px;
+    font-size: 15px;
+}
+
+/* Cards */
+.task-card,
+.availability-card {
+    background-color: #ffffff;
+    border: 1.5px solid #e8dff5;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 12px rgba(150, 100, 220, 0.07);
+}
+
+.results-card {
+    background-color: #ffffff;
+    border: 1.5px solid #e8dff5;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(150, 100, 220, 0.07);
+    margin-bottom: 20px;
+}
+
+/* Inputs & selects */
+input,
+select {
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #e0d4f5;
+    background-color: #fdf9ff;
+    color: #3d2d52;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input::placeholder {
+    color: #c4b0d8;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #b39ddb;
+    box-shadow: 0 0 0 3px rgba(179, 157, 219, 0.2);
+}
+
+select option {
+    background-color: #ffffff;
+    color: #3d2d52;
+}
+
+/* Buttons */
+button {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    background-color: #c4a8f5;
+    color: white;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+    transition: background-color 0.15s;
+}
+
+button:hover {
+    background-color: #b39ddb;
+}
+
+button:disabled {
+    background-color: #ddd0f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Results text */
+pre {
+    white-space: pre-wrap;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    color: #3d2d52;
+}
+
+.button-row {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Availability */
+.availability-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #9575cd;
+}
+
+.availability-label {
+    margin: 0;
+    color: #b39ddb;
+    font-size: 13px;
+}
+
+.day-checkboxes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.day-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #6b4d8a;
+}
+
+.day-checkboxes input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 4px;
+    accent-color: #b39ddb;
+}
+
+.time-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.time-row input {
+    width: 130px;
+}
+
+.time-row span {
+    color: #b39ddb;
+}
+
+.due-row {
+    display: flex;
+    gap: 10px;
+}
+
+.due-row input[type="date"] {
+    flex: 1;
+}
+
+.due-row input[type="time"] {
+    width: 130px;
+}
